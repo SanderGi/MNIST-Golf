@@ -1,0 +1,7 @@
+from torch.nn.functional import*
+v,u,c,z,b,w,h=(torch.Tensor([*b'rokmllfjopqopmrpqsnvsqojnkgpohnjenlrjoqjikenohjhlmmnrphiikkmkhpnprimmhfmrlhlpojorgkhinkouukmmglrmmrunlnmnppsgrrjopnssnqpotilnfrrlpolvpsnnsklggjgquthmujkqwroslonjknhbsnktoluplmjhikhotposltoimkropqpprpnjjlkmqsimohnqikodpnkgkeponphpnjhhenniojqmkjkddmmjonhqg|vollnrmoopmsrijmnzpljmuitrkkmnnfkikmnsfmjjikshefgsoekhnhiiooqmphmplgpqinhlooinhefklfpksipmojjjikioohjniilesjljojlkuwoklmisijortjimojkmqkqrljkkrknlvdnjsqgmjqlmlfnphmmcjopoklmomptmkioomrmgkommmmmmmmmmlfmphosqooojnsplgofhgiskprmqpkffjolkfqjpnorqqmjnlhrpkmnnkomkllnlmkoookmnlnmnnmmmllpmnlmmkknlmkiklnnnknkjmmnnmljnnnllmkmomlmonnlnmlmmlmlmnnllnlnonkopmmllmommnnmlkopmknonjmnlnmlmnmmmmommnonlmlomnjnkllolmmlmnmonmklmljplmlkllnnllommnnmonplnlknmnnjjnklomlmnmnlllnkkmnkllnommmlmmnmnlmkmljlnnooomlonmnnnmlmnlnnnmjmmmmolqlnmklnlmmnllnnonnkmolkmnnllmnlnomlkoklnojlnooklokmommmnmkmlllpjmmmkmninonjnnomkmlnkknmllknmlojllomknomlnnknmmmlkoolmpomlmnmnnmlmnmmnnnmnomomnonmlnnmlmlmlmmnlllnlmplnklnmklmknpklnnmmnllqnlkkomnolkljnolnmlnmmollmoklpkknnnm'])-109).split([216,192,8,10,8,72,480])
+k=(u.view(8,8,3)@v.view(8,3,9)).view(8,8,3,3)/85
+x=unfold(pad(torch.Tensor(X)[None],(2,)*4),28).T.reshape(25,1,28,28)/255
+x=conv2d(x,w.view(8,1,3,3),b*.16,1,1).relu()
+for i in 1,2,1,2:x=max_pool2d((x+conv2d(x,k,c*.63,1,1)).relu(),i)
+p=(h.view(10,48)@avg_pool2d(x,(3,4),(2,3)).sum(0).reshape(48)+z*200).argmax()
